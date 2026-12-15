@@ -12,7 +12,10 @@ class DashboardController extends Controller {
             ];
             $this->view('dashboard/admin', ['stats' => $stats, 'adminNav' => true]);
         } else {
-            $this->view('dashboard/user', ['next' => Appointment::upcoming($u['id'])]);
+            $this->view('dashboard/user', [
+                'next' => Appointment::upcoming($u['id']),
+                'clinics' => Clinic::all(),
+            ]);
         }
     }
 }

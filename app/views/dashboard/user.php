@@ -12,4 +12,27 @@
     <?php endforeach; ?></div>
   <?php endif; ?>
   <div class="row"><a class="btn" href="<?= url('clinic/index') ?>">Find a clinic</a><a class="btn ghost" href="<?= url('appointment/index') ?>">All appointments</a></div>
+
+  <h2>Dental clinics and services</h2>
+  <p class="sub">Browse clinics and the services they offer.</p>
+  <?php if (!$clinics): ?>
+    <div class="empty"><p>No dental clinics have been added yet. Please check back soon.</p></div>
+  <?php else: ?>
+    <div class="dashboard-clinics">
+      <?php foreach ($clinics as $clinic): ?>
+        <a class="dashboard-clinic panel" href="<?= url('clinic/show', ['id' => $clinic['id']]) ?>">
+          <?php if (!empty($clinic['photo'])): ?>
+            <img class="dashboard-clinic-photo" src="<?= e(asset($clinic['photo'])) ?>" alt="">
+          <?php else: ?>
+            <div class="dashboard-clinic-photo clinic-photo-placeholder" aria-hidden="true">MatiSmile Clinic</div>
+          <?php endif; ?>
+          <div class="dashboard-clinic-info">
+            <h3><?= e($clinic['name']) ?></h3>
+            <p class="muted"><?= e($clinic['address']) ?></p>
+            <span class="clinic-card-link">View clinic, services &amp; location</span>
+          </div>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
 </section>

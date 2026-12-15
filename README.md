@@ -9,6 +9,8 @@ APIs: Leaflet + OpenStreetMap tiles, Browser Geolocation, Nominatim, OSRM, PayMo
 4. Open http://localhost/matismile/index.php?r=auth/setup and create your admin. The page locks itself afterwards.
 5. Open http://localhost/matismile/
 
+Admins can upload a clinic photo and optionally add one clinic page URL with a display name from the clinic form. Photos accept JPG, PNG, or WebP up to 5 MB. Re-import `database.sql` to add the clinic page links table to an existing database; it is safe to re-import.
+
 The default database settings are `localhost`, database `matismile`, and user `root` with a blank password. Set the `MATISMILE_DB_HOST`, `MATISMILE_DB_NAME`, `MATISMILE_DB_USER`, and `MATISMILE_DB_PASS` environment variables to use different credentials.
 
 ## How the MVC works

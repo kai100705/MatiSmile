@@ -98,6 +98,35 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .date b{display:block;font-size:1.4rem;color:var(--deep)}
 .date span{font-size:.8rem;font-weight:700;text-transform:uppercase}
 .empty{background:var(--tint);border-radius:var(--r);padding:8px 18px;margin:12px 0 24px}
+.dashboard-clinics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.dashboard-clinic{display:block;padding:0;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.dashboard-clinic:hover{transform:translateY(-2px);box-shadow:var(--shadow-up);border-color:var(--field)}
+.dashboard-clinic-photo{display:block;width:100%;height:180px;object-fit:cover}
+.clinic-photo-placeholder{display:grid;place-items:center;background:linear-gradient(135deg,#d9eafa,#f4f9ff);color:var(--deep);font-weight:800}
+.dashboard-clinic-info{padding:16px 18px}
+.dashboard-clinic h3{margin:0 0 6px}
+.dashboard-clinic-info p{margin:0 0 12px}
+.clinic-card-link{font-weight:800;color:var(--blue)}
+.clinic-detail{max-width:1180px}
+.clinic-back{display:inline-block;margin-bottom:16px;font-weight:700;text-decoration:none}
+.clinic-detail-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:28px;align-items:center}
+.clinic-detail-photo{display:block;width:100%;height:340px;object-fit:cover;border-radius:var(--r);background:var(--tint)}
+.clinic-detail-heading h1{margin:0 0 8px}
+.clinic-detail-heading .sub{margin-bottom:18px}
+.clinic-facts{display:grid;gap:10px;margin-bottom:20px}
+.clinic-facts span{display:grid}
+.clinic-facts b{color:var(--deep)}
+.clinic-page-link{display:inline-block;margin:0 0 16px;font-weight:800}
+.clinic-detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.clinic-detail-columns .panel h2{margin:0 0 12px}
+.clinic-detail-service-list{list-style:none;padding:0;margin:0}
+.clinic-detail-service-list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.clinic-detail-service-list li:last-child{border-bottom:0}
+.clinic-detail-service-list small{display:block;color:var(--soft)}
+.clinic-detail-service-list li> b{white-space:nowrap}
+.clinic-detail-map{height:300px;border:1px solid var(--line);border-radius:var(--r);margin:12px 0}
+.clinic-map-link{font-weight:700}
+.clinic-photo-preview{display:block;max-width:100%;max-height:220px;object-fit:cover;border-radius:var(--r);margin-top:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .muted{opacity:.78;font-size:.92rem}
 .tablewrap{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
@@ -147,5 +176,57 @@ td select,td input{width:auto;max-width:170px}
   .finder{grid-template-columns:1fr;height:auto}#map{height:380px}.finder aside{border-right:0}
   .grid2{grid-template-columns:1fr}.nav{position:static}
   .visit{flex-wrap:wrap}
+  .clinic-detail-hero,.clinic-detail-columns{grid-template-columns:1fr}
+  .clinic-detail-photo{height:240px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== UI polish: paste at the END of your stylesheet ===== */
+:root{--soft:#4a6385;--field:#b9d3f0;--shadow:0 1px 2px rgba(15,76,154,.06),0 8px 24px rgba(15,76,154,.07);--shadow-up:0 12px 32px rgba(15,76,154,.14)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* readable secondary text (solid color instead of opacity) */
+.sub,.muted,.fee small{color:var(--soft);opacity:1}
+
+/* FIX: small buttons inside cards were stretching full width */
+.card .btn.sm{width:auto;margin-top:0;font-size:.92rem}
+
+/* FIX: checkboxes and radios were set to 100% width */
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--blue)}
+
+/* FIX: .kv detail tables still highlighted on hover */
+table.kv tbody tr:hover td{background:transparent}
+
+/* buttons and fields: easier to tap */
+.btn:not(.sm){min-height:44px}
+.btn:not([disabled]):hover{transform:translateY(-1px)}
+.btn:not([disabled]):active{transform:translateY(1px)}
+input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
+td input:not([type=checkbox]):not([type=radio]),td select{min-height:36px;padding:6px 10px}
+input:hover,select:hover,textarea:hover{border-color:var(--blue)}
+::placeholder{color:#7b8fab}
+
+/* cards */
+.card{border-radius:20px}
+.points>div,.stat,.visit{transition:transform .15s,box-shadow .15s,border-color .15s}
+.points>div:hover,.visit:hover{transform:translateY(-2px);box-shadow:var(--shadow-up);border-color:var(--field)}
+.clinic:hover{transform:translateY(-1px)}
+.clinic:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,120,210,.15)}
+
+/* tables and badges */
+th{white-space:nowrap}
+.badge{text-transform:capitalize;white-space:nowrap}
+
+/* home: keep content centered on wide screens */
+.hero,.steps{padding-inline:max(5vw,calc((100% - 1200px)/2))}
+
+/* mobile */
+@media(max-width:760px){
+  .card{margin:20px 16px;padding:22px}
+  .page{padding:24px 16px}
+  .hero .actions .btn{flex:1;text-align:center}
+  .subnav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+  .visit>div:nth-child(2){min-width:180px}
+}
